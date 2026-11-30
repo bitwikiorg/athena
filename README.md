@@ -173,7 +173,8 @@ athena/
 ├── README.md
 ├── athena.py
 ├── assets/
-│   └── hero-banner.svg
+│   ├── hero-banner.svg
+│   └── athena-footer.webp
 ├── docs/
 │   ├── architecture.md
 │   └── audit.md
@@ -192,3 +193,8 @@ Generated instances contain `BINDING.json`; the public template does not.
 
 <p align="right"><a href="#athena">↑ Back to top</a></p>
 
+---
+
+<div align="center">
+  <img src="assets/athena-footer.webp" alt="Athena — identity, state, continuity and optional integrations" width="720">
+</div>
