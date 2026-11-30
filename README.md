@@ -6,7 +6,7 @@
 
   [Quick start](#quick-start) · [Architecture](#how-it-works) · [Extensions](#optional-extensions) · [Validation](#validation) · [File map](#file-map)
 
-  `Standalone template` · `Python 3.11+` · `Offline generation` · `Development preview`
+  `Standalone template` · `Python 3.11+` · `Offline generation`
 </div>
 
 <details>
@@ -21,7 +21,6 @@
 - [Validation](#validation)
 - [FAQ](#faq)
 - [File map](#file-map)
-- [Lineage and status](#lineage-and-status)
 
 </details>
 
@@ -193,10 +192,3 @@ Generated instances contain `BINDING.json`; the public template does not.
 
 <p align="right"><a href="#athena">↑ Back to top</a></p>
 
-## Lineage and status
-
-Athena is the successor to [a0-claw](https://github.com/bitwikiorg/a0-claw), extending its Agent Zero identity and bootstrap approach into a portable, file-based profile. Related work: [Continuity](https://github.com/bitwikiorg/continuity) and [INIT.md](https://github.com/bitwikiorg/init.md).
-
-**Development preview.** Live runtime acceptance is not certified. Repository licensing has not yet been selected; upstream projects retain their own licensing terms. No license is implied by public availability.
-
-<p align="right"><a href="#athena">↑ Back to top</a></p>
