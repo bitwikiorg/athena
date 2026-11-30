@@ -1,6 +1,6 @@
 # Athena preview audit
 
-Reviewed the supplied `athena-framework-preview.zip` against the predecessor `bitwikiorg/a0-claw` and the requested standalone-template scope.
+Reviewed Athena's framework files against the standalone-template scope.
 
 ## Changes
 
@@ -10,7 +10,6 @@ Reviewed the supplied `athena-framework-preview.zip` against the predecessor `bi
 | Assimilation risked using an existing destination | Generator now requires a new staging path outside the repository; source stays untouched. |
 | Bootstrap markers and binding validation were incomplete | Added required/protected declarations, path/scope checks, stage pairing, missing-marker checks and regression coverage. |
 | Documentation overstated automation or validation | Documented host prerequisites, operator consent, manual extension activation and validator scope. |
-| Predecessor README referenced missing license and diagram | New README uses local assets, avoids inherited license claims, and separates template from private instances. |
 
 ## Verification
 
@@ -18,7 +17,6 @@ Local tests: nine passed; one Lua dump test skipped because no Lua interpreter w
 
 ## Open release gates
 
-- Select a repository license; the predecessor's README mentioned MIT but its repository did not contain a license file.
 - Run Lua dump test with an installed interpreter.
 - Test live bootstrap and restart/resume in each intended host and verify actual integration behavior.
 - Treat the validator as a dependency-free subset check, not a complete JSON Schema or Lua graph validator.
