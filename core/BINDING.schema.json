@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bitwiki.org/athena/BINDING.schema.json",
+  "title": "Athena binding contract",
+  "description": "Declarative JSON Schema for the instance contract. The dependency-free validator checks a subset of its shape and filesystem invariants, not the complete Lua graph.",
+  "type": "object",
+  "required": [
+    "athena_binding",
+    "nodes",
+    "bootstrap",
+    "invariants"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "athena_binding": {
+      "type": "object",
+      "required": [
+        "version",
+        "graph",
+        "tier",
+        "instance_scope",
+        "host"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "graph": {
+          "type": "string",
+          "const": "schema/SCHEMA.lua"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "standard",
+            "full"
+          ]
+        },
+        "instance_scope": {
+          "type": "string",
+          "description": "Absolute path of the generated workspace; private instance metadata."
+        },
+        "host": {
+          "type": "string",
+          "description": "Runtime family: agent-zero, hermes, openclaw, generic.",
+          "enum": [
+            "agent-zero",
+            "hermes",
+            "openclaw",
+            "generic"
+          ]
+        }
+      }
+    },
+    "nodes": {
+      "type": "object",
+      "description": "Workspace-relative path to node declaration.",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "class"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": [
+              "state",
+              "history",
+              "library"
+            ]
+          },
+          "protected": {
+            "type": "boolean",
+            "default": false
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          },
+          "self_deleting": {
+            "type": "boolean",
+            "default": false
+          },
+          "owner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "type": "object",
+      "required": [
+        "stage1",
+        "stage2",
+        "delete_when",
+        "completed_marker",
+        "stage2_completed_marker"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage1": {
+          "enum": [
+            "BOOTSTRAP.md",
+            "INIT.md"
+          ]
+        },
+        "stage2": {
+          "enum": [
+            "BOOTSTRAP-EXTENDED.md",
+            null
+          ]
+        },
+        "delete_when": {
+          "const": "stage_complete"
+        },
+        "completed_marker": {
+          "enum": [
+            "BOOTSTRAP-COMPLETE.md",
+            "INIT-COMPLETE.md"
+          ]
+        },
+        "stage2_completed_marker": {
+          "enum": [
+            "BOOTSTRAP-EXTENDED-COMPLETE.md",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage1": {
+                "const": "INIT.md"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stage2": {
+                "const": null
+              },
+              "completed_marker": {
+                "const": "INIT-COMPLETE.md"
+              },
+              "stage2_completed_marker": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "stage2": {
+                "const": "BOOTSTRAP-EXTENDED.md"
+              },
+              "completed_marker": {
+                "const": "BOOTSTRAP-COMPLETE.md"
+              },
+              "stage2_completed_marker": {
+                "const": "BOOTSTRAP-EXTENDED-COMPLETE.md"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "optional_capabilities": {
+      "type": "array",
+      "description": "Enabled optional layers. Absent means disabled.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "heartbeat",
+          "missions",
+          "promptinclude",
+          "thinking-tool",
+          "context-tracker"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
